@@ -1,5 +1,7 @@
 .github/**
 images/**
+docs/**
+MARKETPLACE.md
 .gitignore
 *.zip
 *.vsix

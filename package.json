@@ -2,7 +2,7 @@
   "name": "theme-hours",
   "displayName": "Theme Hours",
   "description": "15 handcrafted color themes that switch automatically with the time of day.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "520dlrow",
   "author": {
     "name": "520 & 88"
@@ -36,7 +36,7 @@
   "bugs": {
     "url": "https://github.com/520DLROW/theme-hours/issues"
   },
-  "homepage": "https://github.com/520DLROW/theme-hours#readme",
+  "homepage": "https://520dlrow.github.io/theme-hours/",
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished"

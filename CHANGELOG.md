@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- New website with a live theme preview and an install guide.
+- Animated README on GitHub and an animated preview on the Marketplace page.
+- Install instructions for the Marketplace, the command line and .vsix files.
+
 ## 1.0.0
 
 - First release with 15 color themes.

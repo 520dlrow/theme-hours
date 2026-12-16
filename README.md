@@ -1,18 +1,46 @@
-# Theme Hours
+<p align="center">
+  <img src="images/hero.svg" alt="Theme Hours: a 24-hour dial sweeps around while the banner changes through the themes" width="100%">
+</p>
 
-15 handcrafted color themes for Visual Studio Code that switch automatically with the time of day.
+<p align="center">
+  <a href="https://520dlrow.github.io/theme-hours/"><b>Website</b></a> &nbsp;&nbsp;
+  <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><b>Marketplace</b></a> &nbsp;&nbsp;
+  <a href="https://github.com/520DLROW/theme-hours/releases/latest"><b>Download .vsix</b></a>
+</p>
 
-Pick a single theme and keep it, or let Theme Hours move through light themes in the morning, warm themes in the evening, and deep dark themes at night.
+<p align="center">
+  <img src="https://img.shields.io/visual-studio-marketplace/v/520dlrow.theme-hours?label=Marketplace&color=1f3a8a" alt="Marketplace version">
+  <img src="https://img.shields.io/visual-studio-marketplace/i/520dlrow.theme-hours?color=0e6e7e" alt="Installs">
+  <img src="https://img.shields.io/github/license/520DLROW/theme-hours?color=7a5c33" alt="MIT license">
+</p>
 
-## Features
+## What it does
 
-- 15 themes: 11 dark and 4 light.
-- Automatic switching by time of day with a schedule you can edit.
-- Status bar button to turn automatic switching on or off.
-- Your manual choice is respected until the next time slot starts.
-- No dependencies and no network access.
+Theme Hours is a pack of 15 handmade color themes for Visual Studio Code. Pick one and keep it, or let the extension change your theme as the day goes on: light in the morning, warm in the evening, deep and dark at night.
 
-## Themes
+<img src="images/timeline.svg" alt="The default schedule across 24 hours, with a marker sweeping from left to right" width="100%">
+
+The strip above is the default schedule. Each slot lasts until the next one begins, and the last slot carries past midnight.
+
+## Install
+
+<img src="images/install.svg" alt="A terminal typing the install command and confirming the extension was installed" width="100%">
+
+**From VS Code.** Open the Extensions view with `Ctrl+Shift+X` (`Cmd+Shift+X` on a Mac), search for **Theme Hours**, and select **Install**.
+
+**From the command line.**
+
+```bash
+code --install-extension 520dlrow.theme-hours
+```
+
+**From a .vsix file.** Download `theme-hours-1.0.1.vsix` from the [latest release](https://github.com/520DLROW/theme-hours/releases/latest). Open the Extensions view, select the three dots at the top, choose **Install from VSIX**, and pick the file. Use this route in editors that don't read the Visual Studio Marketplace, such as VSCodium.
+
+Then open the Command Palette and run **Theme Hours: Apply Scheduled Theme Now**, or wait for the next time slot.
+
+## The themes
+
+Eleven dark and four light.
 
 | | |
 |---|---|
@@ -38,8 +66,6 @@ Pick a single theme and keep it, or let Theme Hours move through light themes in
 | 21:00 | Midnight Blue |
 | 23:00 | Black and Green |
 
-The last slot continues past midnight until the first slot starts.
-
 ## Settings
 
 | Setting | Default | Description |
@@ -52,6 +78,7 @@ Example:
 ```json
 "themeHours.schedule": [
   { "from": "06:00", "theme": "Sky Blue" },
+  { "from": "12:00", "theme": "Sand" },
   { "from": "18:00", "theme": "Black and Gold" }
 ]
 ```
@@ -60,13 +87,15 @@ Example:
 
 Open the Command Palette and type "Theme Hours".
 
-- Theme Hours: Turn Automatic Switching On or Off
-- Theme Hours: Apply Scheduled Theme Now
-- Theme Hours: Edit Schedule
+| Command | What it does |
+|---|---|
+| Theme Hours: Turn Automatic Switching On or Off | Also available from the clock in the status bar. |
+| Theme Hours: Apply Scheduled Theme Now | Switches to the theme for the current time, even when automatic switching is off. |
+| Theme Hours: Edit Schedule | Opens the schedule in your settings. |
 
-## Using a theme without automatic switching
+## Privacy
 
-Open the Command Palette, run "Preferences: Color Theme", and choose any of the 15 themes. Set `themeHours.enabled` to `false` if you want it to stay.
+Theme Hours reads your computer's clock and updates one setting, `workbench.colorTheme`. It makes no network requests and collects nothing.
 
 ## License
 
