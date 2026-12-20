@@ -1,0 +1,13 @@
+.github/**
+images/**
+docs/**
+MARKETPLACE.md
+.gitignore
+*.zip
+*.vsix
+scripts/**
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+ACCESSIBILITY.md
+*.bundle

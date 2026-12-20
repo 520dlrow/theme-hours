@@ -1,0 +1,74 @@
+name: Bug report
+description: Something doesn't work as expected
+title: "Bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please fill in as much as you can.
+        Security problems don't belong here. Use the private report link in the Security tab instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open VS Code
+        2. Run Theme Hours: Apply Scheduled Theme Now
+        3. See the problem
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Theme Hours version
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: vscode-version
+    attributes:
+      label: VS Code version
+      description: Open Help, then About, and copy the version.
+      placeholder: "1.96.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: schedule
+    attributes:
+      label: Your schedule setting
+      description: Paste your themeHours settings if the bug is about switching at the wrong time.
+      render: json
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here if they help.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues and didn't find this problem.
+          required: true
+        - label: I have read the troubleshooting section of the README.
+          required: true

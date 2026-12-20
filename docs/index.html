@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Hours: VS Code themes that follow the hour</title>
+<meta name="description" content="15 handmade color themes for Visual Studio Code that switch automatically with the time of day. Free and open source.">
+<meta name="theme-color" content="#091128">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Theme Hours: VS Code themes that follow the hour">
+<meta property="og:description" content="15 handmade color themes for Visual Studio Code that switch automatically with the time of day.">
+<meta property="og:url" content="https://520dlrow.github.io/theme-hours/">
+<meta property="og:image" content="https://520dlrow.github.io/theme-hours/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="themes.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28"><span>Theme Hours</span></a>
+    <nav aria-label="Main">
+      <a href="#themes">Themes</a>
+      <a href="#install">Install</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#install">Install</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" id="top">
+    <div class="hero-text">
+      <p class="clock" aria-hidden="true"><span id="hh">21</span><span class="colon">:</span><span id="mm">00</span></p>
+      <div class="now">
+        <span class="swatches" id="swatches" aria-hidden="true"></span>
+        <strong id="themeName">Midnight Blue</strong>
+        <span class="muted" id="modeText">Following your clock</span>
+        <button type="button" class="link-btn" id="follow" hidden>Follow my clock</button>
+      </div>
+      <h1>Your editor follows the hour.</h1>
+      <p class="lede">Theme Hours switches VS Code between 15 handmade color themes as the day goes on: light mornings, warm evenings, deep nights. Drag across the strip below to try a day.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#install">Install Theme Hours</a>
+        <a class="btn btn-ghost" href="#themes">Browse the 15 themes</a>
+      </div>
+    </div>
+    <figure class="win">
+      <figcaption class="sr-only">A code editor shown in the current theme</figcaption>
+      <div class="win-bar"><i></i><i></i><i></i><span>hours.js</span></div>
+      <div class="win-body">
+        <div class="gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+        <pre><code><span class="ln" style="--i:0"><span class="k">const</span> h = <span class="k">new</span> Date().<span class="f">getHours</span>();</span><span class="ln" style="--i:1"><span class="k">const</span> slot = <span class="f">pick</span>(h);</span><span class="ln hl" style="--i:2"> </span><span class="ln" style="--i:3"><span class="c">// the editor follows the hour</span></span><span class="ln" style="--i:4"><span class="k">function</span> <span class="f">apply</span>(theme) {</span><span class="ln" style="--i:5">  workbench.<span class="p">colorTheme</span> = theme;</span><span class="ln" style="--i:6">  <span class="k">return</span> <span class="s">"ready"</span>;</span><span class="ln" style="--i:7">}</span></code></pre>
+      </div>
+      <div class="win-status"><span>main</span><span>Ln 3, Col 1</span><span>UTF-8</span></div>
+    </figure>
+    <div class="day">
+      <div class="day-head">
+        <label for="scrub">Drag across the day</label>
+        <span class="muted mono" id="slotText">21:00 to 23:00</span>
+      </div>
+      <div class="strip" id="strip">
+        <div class="track" id="track"></div>
+        <div class="marker" id="marker"></div>
+        <input id="scrub" type="range" min="0" max="1439" step="1" value="1260">
+      </div>
+      <div class="ticks mono" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </section>
+
+  <section class="section wrap" id="themes">
+    <div class="section-head">
+      <div>
+        <h2>Fifteen themes</h2>
+        <p class="sub">Eleven dark and four light. Select one to put this page in it.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter themes">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="Dark" aria-pressed="false">Dark</button>
+        <button type="button" data-filter="Light" aria-pressed="false">Light</button>
+      </div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section class="section wrap" id="install">
+    <div class="section-head">
+      <div>
+        <h2>Install Theme Hours</h2>
+        <p class="sub">Works with VS Code 1.80 or newer. Pick the route that suits you.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Install method">
+      <button type="button" role="tab" id="tab-vscode" aria-controls="panel-vscode" aria-selected="true">In VS Code</button>
+      <button type="button" role="tab" id="tab-cli" aria-controls="panel-cli" aria-selected="false" tabindex="-1">Command line</button>
+      <button type="button" role="tab" id="tab-vsix" aria-controls="panel-vsix" aria-selected="false" tabindex="-1">VSIX file</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-vscode" aria-labelledby="tab-vscode">
+      <ol class="steps">
+        <li><div><strong>Open the Extensions view</strong><p>Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>X</kbd>, or <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>X</kbd> on a Mac.</p></div></li>
+        <li><div><strong>Search for Theme Hours</strong><p>Look for the clock icon published by 520 &amp; 88.</p></div></li>
+        <li><div><strong>Select Install</strong><p>The 15 themes appear in the color theme picker right away.</p></div></li>
+        <li><div><strong>Run Theme Hours: Apply Scheduled Theme Now</strong><p>Open the Command Palette with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd>. Or wait for the next time slot to start.</p></div></li>
+      </ol>
+      <div class="side">
+        <a class="btn btn-primary" href="vscode:extension/520dlrow.theme-hours">Open in VS Code</a>
+        <p class="note">This opens the extension page in VS Code on your computer. Nothing installs until you select Install.</p>
+        <a class="btn btn-ghost" href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours" rel="noopener">View on the Marketplace</a>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-cli" aria-labelledby="tab-cli" hidden>
+      <ol class="steps">
+        <li><div><strong>Open a terminal</strong><p>Any terminal where the <code>code</code> command works.</p></div></li>
+        <li><div><strong>Run the install command</strong><p>It downloads the extension from the Marketplace and installs it.</p></div></li>
+        <li><div><strong>Reload VS Code</strong><p>Run Developer: Reload Window from the Command Palette if it was already open.</p></div></li>
+      </ol>
+      <div class="side">
+        <p class="cmd-label">Install</p>
+        <div class="cmd"><code>code --install-extension 520dlrow.theme-hours</code><button type="button" data-copy="code --install-extension 520dlrow.theme-hours">Copy</button></div>
+        <p class="cmd-label">Or inside VS Code, press <kbd>Ctrl</kbd> <kbd>P</kbd> and run</p>
+        <div class="cmd"><code>ext install 520dlrow.theme-hours</code><button type="button" data-copy="ext install 520dlrow.theme-hours">Copy</button></div>
+        <p class="cmd-label">Uninstall</p>
+        <div class="cmd"><code>code --uninstall-extension 520dlrow.theme-hours</code><button type="button" data-copy="code --uninstall-extension 520dlrow.theme-hours">Copy</button></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-vsix" aria-labelledby="tab-vsix" hidden>
+      <ol class="steps">
+        <li><div><strong>Download the .vsix file</strong><p>Get it from the <a href="https://github.com/520DLROW/theme-hours/releases/latest" rel="noopener">latest release on GitHub</a>.</p></div></li>
+        <li><div><strong>Open the Extensions view</strong><p>Select the three dots at the top of the panel.</p></div></li>
+        <li><div><strong>Choose Install from VSIX</strong><p>Then pick the file you downloaded.</p></div></li>
+      </ol>
+      <div class="side">
+        <p class="cmd-label">Or from a terminal, in the folder with the file</p>
+        <div class="cmd"><code>code --install-extension theme-hours-1.0.1.vsix</code><button type="button" data-copy="code --install-extension theme-hours-1.0.1.vsix">Copy</button></div>
+        <p class="note">Use this route in editors that don't read the Visual Studio Marketplace, such as VSCodium.</p>
+      </div>
+    </div>
+
+    <p class="after">Prefer a single theme? Run Preferences: Color Theme and pick one, then select the clock in the status bar to turn automatic switching off.</p>
+  </section>
+
+  <section class="section wrap split" id="schedule">
+    <div>
+      <h2>Set your own hours</h2>
+      <p class="sub">Each slot starts at the time you give and lasts until the next one begins. The last slot carries past midnight.</p>
+      <dl class="cmds">
+        <dt>Theme Hours: Turn Automatic Switching On or Off</dt>
+        <dd>Also available from the clock in the status bar.</dd>
+        <dt>Theme Hours: Apply Scheduled Theme Now</dt>
+        <dd>Switches to the theme for the current time, even when automatic switching is off.</dd>
+        <dt>Theme Hours: Edit Schedule</dt>
+        <dd>Opens the schedule in your settings.</dd>
+      </dl>
+    </div>
+    <div class="code-block">
+      <div class="code-head"><span>settings.json</span><button type="button" data-copy="&quot;themeHours.schedule&quot;: [&#10;  { &quot;from&quot;: &quot;06:00&quot;, &quot;theme&quot;: &quot;Sky Blue&quot; },&#10;  { &quot;from&quot;: &quot;12:00&quot;, &quot;theme&quot;: &quot;Sand&quot; },&#10;  { &quot;from&quot;: &quot;18:00&quot;, &quot;theme&quot;: &quot;Black and Gold&quot; }&#10;]">Copy</button></div>
+<pre><code><span class="p">"themeHours.schedule"</span>: [
+  { <span class="p">"from"</span>: <span class="s">"06:00"</span>, <span class="p">"theme"</span>: <span class="s">"Sky Blue"</span> },
+  { <span class="p">"from"</span>: <span class="s">"12:00"</span>, <span class="p">"theme"</span>: <span class="s">"Sand"</span> },
+  { <span class="p">"from"</span>: <span class="s">"18:00"</span>, <span class="p">"theme"</span>: <span class="s">"Black and Gold"</span> }
+]</code></pre>
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq">
+    <div class="section-head"><div><h2>Questions</h2></div></div>
+    <div class="faq">
+      <details>
+        <summary>Will Theme Hours change a theme I picked myself?</summary>
+        <p>Only when a new time slot begins. Choose a theme by hand and it stays until the next slot starts. With automatic switching off, it never changes.</p>
+      </details>
+      <details>
+        <summary>How do I stop it from switching?</summary>
+        <p>Select the clock in the status bar, or set <code>themeHours.enabled</code> to <code>false</code> in your settings. To keep one theme, run Preferences: Color Theme and pick it.</p>
+      </details>
+      <details>
+        <summary>Does it use the internet or collect anything?</summary>
+        <p>No. It reads your computer's clock and updates one setting, <code>workbench.colorTheme</code>. It makes no network requests and sends nothing anywhere.</p>
+      </details>
+      <details>
+        <summary>Can I use my own hours and themes?</summary>
+        <p>Yes. Each schedule entry needs a start time in 24-hour format and the name of any of the 15 themes. You can add as many slots as you like.</p>
+      </details>
+      <details>
+        <summary>Which editors does it work in?</summary>
+        <p>VS Code 1.80 or newer. Editors that don't use the Visual Studio Marketplace can install the .vsix file from the latest release.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28"><span>Theme Hours</span></a>
+      <p class="muted">Copyright 520 &amp; 88. Released under the MIT License.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/520DLROW/theme-hours" rel="noopener">GitHub</a>
+      <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours" rel="noopener">Marketplace</a>
+      <a href="https://github.com/520DLROW/theme-hours/releases" rel="noopener">Releases</a>
+      <a href="https://github.com/520DLROW/theme-hours/issues" rel="noopener">Report an issue</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

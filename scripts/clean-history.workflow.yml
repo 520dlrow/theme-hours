@@ -1,0 +1,87 @@
+name: Clean History
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type RESET to permanently replace the whole history with one commit
+        required: true
+        type: string
+      author_name:
+        description: Name for the new commit
+        required: true
+        default: 520 & 88
+        type: string
+      author_email:
+        description: Email for the new commit
+        required: true
+        default: Mc88.dev@gmail.com
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: clean-history
+  cancel-in-progress: false
+jobs:
+  clean:
+    if: ${{ inputs.confirm == 'RESET' }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.HISTORY_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check the token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "The HISTORY_TOKEN secret is missing. Add it in Settings, Secrets and variables, Actions."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.HISTORY_TOKEN }}
+      - name: Show who is in the history
+        run: |
+          echo "Identities found in the history:"
+          git log --all --format='%an <%ae>%n%cn <%ce>' | sort | uniq -c | sort -rn
+      - name: Check the files for other email addresses
+        env:
+          ALLOWED_EMAIL: ${{ inputs.author_email }}
+        run: |
+          FOUND="$(git grep -hIEo '[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . ':!.github/workflows/clean-history.yml' | grep -vixF "$ALLOWED_EMAIL" | grep -viE 'noreply\.github\.com$' | sort | uniq -c || true)"
+          if [ -n "$FOUND" ]; then
+            echo "These email addresses are still in the files:"
+            echo "$FOUND"
+            echo "Replace them, commit, and run this workflow again."
+            exit 1
+          fi
+          echo "No other email addresses found."
+      - name: Delete releases and tags
+        run: |
+          for TAG in $(gh release list --limit 200 --json tagName --jq '.[].tagName'); do
+            gh release delete "$TAG" --yes --cleanup-tag
+          done
+          for TAG in $(git ls-remote --tags --refs origin | awk '{print $2}' | sed 's|^refs/tags/||'); do
+            git push origin ":refs/tags/$TAG"
+          done
+      - name: Replace the history with one commit
+        env:
+          AUTHOR_NAME: ${{ inputs.author_name }}
+          AUTHOR_EMAIL: ${{ inputs.author_email }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git checkout --orphan clean-history
+          git rm -rf --cached --ignore-unmatch .github/workflows/clean-history.yml
+          rm -f .github/workflows/clean-history.yml
+          git add -A
+          GIT_AUTHOR_NAME="$AUTHOR_NAME" GIT_AUTHOR_EMAIL="$AUTHOR_EMAIL" GIT_COMMITTER_NAME="$AUTHOR_NAME" GIT_COMMITTER_EMAIL="$AUTHOR_EMAIL" git commit -m "Initial commit"
+          git push --force origin "clean-history:$BRANCH"
+          for OTHER in $(git ls-remote --heads origin | awk '{print $2}' | sed 's|^refs/heads/||' | grep -vxF "$BRANCH" || true); do
+            git push origin ":refs/heads/$OTHER"
+          done
+      - name: Verify
+        run: |
+          git fetch origin
+          echo "Identities now on the remote:"
+          git log --all --format='%an <%ae> / %cn <%ce>' | sort | uniq -c
+          echo "Commits: $(git rev-list --all --count)"

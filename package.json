@@ -1,0 +1,143 @@
+{
+  "name": "theme-hours",
+  "displayName": "Theme Hours",
+  "description": "15 handcrafted color themes that switch automatically with the time of day.",
+  "version": "1.0.1",
+  "publisher": "520dlrow",
+  "author": {
+    "name": "520 & 88"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "theme",
+    "color theme",
+    "dark",
+    "light",
+    "time of day",
+    "auto switch",
+    "schedule"
+  ],
+  "galleryBanner": {
+    "color": "#12182b",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/520DLROW/theme-hours.git"
+  },
+  "bugs": {
+    "url": "https://github.com/520DLROW/theme-hours/issues"
+  },
+  "homepage": "https://520dlrow.github.io/theme-hours/",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "themes": [
+      { "label": "Mint Tea", "uiTheme": "vs-dark", "path": "./themes/mint-tea-color-theme.json" },
+      { "label": "Midnight Blue", "uiTheme": "vs-dark", "path": "./themes/midnight-blue-color-theme.json" },
+      { "label": "Deep Ocean", "uiTheme": "vs-dark", "path": "./themes/deep-ocean-color-theme.json" },
+      { "label": "Cobalt", "uiTheme": "vs-dark", "path": "./themes/cobalt-color-theme.json" },
+      { "label": "Warm Ember", "uiTheme": "vs-dark", "path": "./themes/warm-ember-color-theme.json" },
+      { "label": "Soft Dawn", "uiTheme": "vs", "path": "./themes/soft-dawn-color-theme.json" },
+      { "label": "Sand", "uiTheme": "vs", "path": "./themes/sand-color-theme.json" },
+      { "label": "Black and Green", "uiTheme": "vs-dark", "path": "./themes/black-and-green-color-theme.json" },
+      { "label": "Black and Red", "uiTheme": "vs-dark", "path": "./themes/black-and-red-color-theme.json" },
+      { "label": "Black and Gold", "uiTheme": "vs-dark", "path": "./themes/black-and-gold-color-theme.json" },
+      { "label": "Pink", "uiTheme": "vs-dark", "path": "./themes/pink-color-theme.json" },
+      { "label": "Sky Blue", "uiTheme": "vs", "path": "./themes/sky-blue-color-theme.json" },
+      { "label": "Cozy", "uiTheme": "vs-dark", "path": "./themes/cozy-color-theme.json" },
+      { "label": "Purple", "uiTheme": "vs-dark", "path": "./themes/purple-color-theme.json" },
+      { "label": "Old Paper", "uiTheme": "vs", "path": "./themes/old-paper-color-theme.json" }
+    ],
+    "commands": [
+      {
+        "command": "themeHours.toggle",
+        "title": "Theme Hours: Turn Automatic Switching On or Off"
+      },
+      {
+        "command": "themeHours.applyNow",
+        "title": "Theme Hours: Apply Scheduled Theme Now"
+      },
+      {
+        "command": "themeHours.editSchedule",
+        "title": "Theme Hours: Edit Schedule"
+      }
+    ],
+    "configuration": {
+      "title": "Theme Hours",
+      "properties": {
+        "themeHours.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Switch the color theme automatically according to the time of day."
+        },
+        "themeHours.schedule": {
+          "type": "array",
+          "description": "Time slots in 24-hour HH:MM format. Each slot stays active until the next one starts, and the last slot continues past midnight.",
+          "default": [
+            { "from": "05:00", "theme": "Soft Dawn" },
+            { "from": "08:00", "theme": "Sky Blue" },
+            { "from": "11:00", "theme": "Sand" },
+            { "from": "14:00", "theme": "Old Paper" },
+            { "from": "17:00", "theme": "Warm Ember" },
+            { "from": "19:00", "theme": "Cozy" },
+            { "from": "21:00", "theme": "Midnight Blue" },
+            { "from": "23:00", "theme": "Black and Green" }
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "description": "Start time of the slot, for example 08:30."
+              },
+              "theme": {
+                "type": "string",
+                "description": "Name of the color theme to use during this slot.",
+                "enum": [
+                  "Mint Tea",
+                  "Midnight Blue",
+                  "Deep Ocean",
+                  "Cobalt",
+                  "Warm Ember",
+                  "Soft Dawn",
+                  "Sand",
+                  "Black and Green",
+                  "Black and Red",
+                  "Black and Gold",
+                  "Pink",
+                  "Sky Blue",
+                  "Cozy",
+                  "Purple",
+                  "Old Paper"
+                ]
+              }
+            },
+            "required": [
+              "from",
+              "theme"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

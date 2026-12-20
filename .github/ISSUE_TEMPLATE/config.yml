@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/520DLROW/theme-hours/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Read the troubleshooting guide
+    url: https://github.com/520DLROW/theme-hours#troubleshooting
+    about: Most schedule and switching questions are answered here.
+  - name: Review Theme Hours on the Marketplace
+    url: https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours&ssr=false#review-details
+    about: Share what you think of the extension.

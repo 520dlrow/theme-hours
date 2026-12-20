@@ -1,0 +1,62 @@
+name: Theme feedback
+description: A color looks wrong, is hard to read, or you want a new theme
+title: "Theme: "
+labels:
+  - theme
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what looks wrong or what you would like to see. A screenshot makes it much easier for us to help.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback is this?
+      options:
+        - A color is hard to read
+        - A color looks wrong for a language or file type
+        - A color is missing in the interface
+        - I would like a new theme
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Which theme?
+      options:
+        - Mint Tea
+        - Midnight Blue
+        - Deep Ocean
+        - Cobalt
+        - Warm Ember
+        - Soft Dawn
+        - Sand
+        - Black and Green
+        - Black and Red
+        - Black and Gold
+        - Pink
+        - Sky Blue
+        - Cozy
+        - Purple
+        - Old Paper
+        - A new theme
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which part of the editor or interface, and in which language? For a new theme, describe the mood and the colors you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here.
+  - type: input
+    id: version
+    attributes:
+      label: Theme Hours version
+      placeholder: "1.0.1"
