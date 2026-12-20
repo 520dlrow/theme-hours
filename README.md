@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://520dlrow.github.io/theme-hours/"><b>Website</b></a> &nbsp;&nbsp;
-  <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><b>Marketplace</b></a> &nbsp;&nbsp;
-  <a href="https://github.com/520DLROW/theme-hours/releases/latest"><b>Download .vsix</b></a> &nbsp;&nbsp;
+  <a href="https://520dlrow.github.io/theme-hours/"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><b>Marketplace</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/520DLROW/theme-hours/releases/latest"><b>Download .vsix</b></a> &nbsp;·&nbsp;
   <a href="#watch-the-ad"><b>Watch the ad</b></a>
 </p>
 
@@ -43,28 +43,13 @@
   <a href="https://520dlrow.github.io/theme-hours/"><img src="https://img.shields.io/badge/website-live-0b79d0?style=flat-square" alt="Website"></a>
 </p>
 
-## Contents
-
-- [What it does](#what-it-does)
-- [Watch the ad](#watch-the-ad)
-- [Features](#features)
-- [Install](#install)
-- [Quick start](#quick-start)
-- [The themes](#the-themes)
-- [Default schedule](#default-schedule)
-- [Settings](#settings)
-- [Commands](#commands)
-- [How it works](#how-it-works)
-- [Troubleshooting](#troubleshooting)
-- [FAQ](#faq)
-- [Privacy](#privacy)
-- [Development](#development)
-- [Contributing](#contributing)
-- [Security](#security)
-- [Accessibility](#accessibility)
-- [Support](#support)
-- [Changelog](#changelog)
-- [License](#license)
+<p align="center">
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#themes">Themes</a> &nbsp;·&nbsp;
+  <a href="#schedule-and-settings">Schedule and settings</a> &nbsp;·&nbsp;
+  <a href="#help">Help</a> &nbsp;·&nbsp;
+  <a href="#contribute">Contribute</a>
+</p>
 
 ## What it does
 
@@ -72,7 +57,11 @@ Theme Hours is a pack of 15 handmade color themes for Visual Studio Code. Pick o
 
 <img src="images/timeline.svg" alt="The default schedule across 24 hours, with a marker sweeping from left to right" width="100%">
 
-The strip above is the default schedule. Each slot lasts until the next one begins, and the last slot carries past midnight.
+- 15 themes: 11 dark and 4 light.
+- Automatic switching by time of day, with a schedule you can edit.
+- A clock in the status bar turns switching on or off.
+- Your manual choice is respected until the next time slot starts.
+- No dependencies, no network access, no data collection.
 
 ## Watch the ad
 
@@ -82,47 +71,29 @@ The strip above is the default schedule. Each slot lasts until the next one begi
 
 The Theme Hours ad is coming to YouTube soon. The link will be added here as soon as it is published.
 
-## Features
-
-- 15 handmade themes: 11 dark and 4 light.
-- Automatic switching by time of day, with a schedule you can edit.
-- A clock in the status bar turns automatic switching on or off.
-- Your manual choice is respected until the next time slot starts.
-- Three commands in the Command Palette.
-- Works in untrusted workspaces and virtual workspaces.
-- No dependencies, no network access, no data collection.
-
 ## Install
 
 <img src="images/install.svg" alt="A terminal typing the install command and confirming the extension was installed" width="100%">
 
-**From VS Code.** Open the Extensions view with `Ctrl+Shift+X` (`Cmd+Shift+X` on a Mac), search for **Theme Hours**, and select **Install**.
+| Method | How |
+|---|---|
+| **VS Code** | Open the Extensions view with `Ctrl+Shift+X` (`Cmd+Shift+X` on a Mac), search for **Theme Hours**, and select **Install**. |
+| **Command line** | `code --install-extension 520dlrow.theme-hours` |
+| **.vsix file** | Download `theme-hours-1.0.1.vsix` from the [latest release](https://github.com/520DLROW/theme-hours/releases/latest). In the Extensions view, select the three dots, choose **Install from VSIX**, and pick the file. Use this in editors that don't read the Visual Studio Marketplace, such as VSCodium. |
+| **Uninstall** | `code --uninstall-extension 520dlrow.theme-hours` |
 
-**From the command line.**
+**Then:** open the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on a Mac) and run **Theme Hours: Apply Scheduled Theme Now**. Or just wait for the next time slot.
 
-```bash
-code --install-extension 520dlrow.theme-hours
-```
+To keep a single theme, run **Preferences: Color Theme**, pick one, and turn switching off from the clock in the status bar.
 
-**From a .vsix file.** Download `theme-hours-1.0.1.vsix` from the [latest release](https://github.com/520DLROW/theme-hours/releases/latest). Open the Extensions view, select the three dots at the top, choose **Install from VSIX**, and pick the file. Use this route in editors that don't read the Visual Studio Marketplace, such as VSCodium.
+## Themes
 
-**Uninstall.**
+Eleven dark and four light. You can try each one on the [website](https://520dlrow.github.io/theme-hours/#themes) before you install.
 
-```bash
-code --uninstall-extension 520dlrow.theme-hours
-```
+<img src="images/themes.gif" alt="Theme Hours cycling through its 15 themes" width="100%">
 
-## Quick start
-
-1. Install the extension.
-2. Open the Command Palette with `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac).
-3. Run **Theme Hours: Apply Scheduled Theme Now**, or wait for the next time slot.
-
-To use a single theme, run **Preferences: Color Theme**, pick one, and turn automatic switching off from the clock in the status bar.
-
-## The themes
-
-Eleven dark and four light.
+<details>
+<summary><b>See all 15 themes</b></summary>
 
 | | |
 |---|---|
@@ -134,6 +105,11 @@ Eleven dark and four light.
 | ![Pink](images/pink.png) | ![Sky Blue](images/sky-blue.png) |
 | ![Cozy](images/cozy.png) | ![Purple](images/purple.png) |
 | ![Old Paper](images/old-paper.png) | |
+
+</details>
+
+<details>
+<summary><b>Theme list with palettes</b></summary>
 
 | Theme | Type | Palette |
 |---|---|---|
@@ -153,22 +129,20 @@ Eleven dark and four light.
 | Purple | Dark | Deep violet with soft neon |
 | Old Paper | Light | Sepia page with ink colors |
 
-You can try every theme on the [website](https://520dlrow.github.io/theme-hours/#themes) before you install.
+</details>
 
-## Default schedule
+## Schedule and settings
 
-| From | Theme |
-|---|---|
-| 05:00 | Soft Dawn |
-| 08:00 | Sky Blue |
-| 11:00 | Sand |
-| 14:00 | Old Paper |
-| 17:00 | Warm Ember |
-| 19:00 | Cozy |
-| 21:00 | Midnight Blue |
-| 23:00 | Black and Green |
+**Default schedule**
 
-## Settings
+| From | Theme | From | Theme |
+|---|---|---|---|
+| 05:00 | Soft Dawn | 17:00 | Warm Ember |
+| 08:00 | Sky Blue | 19:00 | Cozy |
+| 11:00 | Sand | 21:00 | Midnight Blue |
+| 14:00 | Old Paper | 23:00 | Black and Green |
+
+**Settings**
 
 | Setting | Default | Description |
 |---|---|---|
@@ -185,7 +159,8 @@ Example:
 ]
 ```
 
-Rules for the schedule:
+<details>
+<summary><b>Schedule rules</b></summary>
 
 - Times use the 24-hour `HH:MM` format, from `00:00` to `23:59`.
 - Each slot starts at its time and lasts until the next slot begins.
@@ -195,9 +170,9 @@ Rules for the schedule:
 - If no valid entry remains, the default schedule is used.
 - Times follow your computer's local clock and time zone.
 
-## Commands
+</details>
 
-Open the Command Palette and type "Theme Hours".
+**Commands** (open the Command Palette and type "Theme Hours")
 
 | Command | What it does |
 |---|---|
@@ -207,14 +182,18 @@ Open the Command Palette and type "Theme Hours".
 
 ## How it works
 
-- When VS Code finishes starting, Theme Hours checks the time and applies the theme for the current slot.
+- When VS Code finishes starting, Theme Hours applies the theme for the current slot.
 - It checks again every minute and changes the theme only when a new slot begins.
 - If you pick a theme by hand, it stays until the next slot starts.
 - Changing any Theme Hours setting applies the scheduled theme right away.
-- The clock in the status bar shows whether automatic switching is on. Select it to turn switching on or off. Hover over it to see the scheduled theme.
+- The status bar clock shows whether switching is on. Select it to turn switching on or off, or hover to see the scheduled theme.
 - The only setting it writes is `workbench.colorTheme`, in your user settings.
+- It reads your computer's clock, makes no network requests and collects nothing.
 
-## Troubleshooting
+## Help
+
+<details>
+<summary><b>Troubleshooting</b></summary>
 
 | Problem | What to try |
 |---|---|
@@ -228,7 +207,10 @@ Open the Command Palette and type "Theme Hours".
 
 Still stuck? [Open an issue](https://github.com/520DLROW/theme-hours/issues/new/choose).
 
-## FAQ
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
 
 **Will Theme Hours change a theme I picked myself?**
 Only when a new time slot begins. Choose a theme by hand and it stays until the next slot starts. With automatic switching off, it never changes.
@@ -237,7 +219,7 @@ Only when a new time slot begins. Choose a theme by hand and it stays until the 
 Select the clock in the status bar, or set `themeHours.enabled` to `false`. To keep one theme, run **Preferences: Color Theme** and pick it.
 
 **Does it use the internet or collect anything?**
-No. See [Privacy](#privacy).
+No. It reads your computer's clock and updates one setting, `workbench.colorTheme`.
 
 **Can I use my own hours and themes?**
 You can use your own hours and as many slots as you like. Each slot uses one of the 15 themes.
@@ -248,11 +230,22 @@ VS Code 1.80 or newer. Editors that don't use the Visual Studio Marketplace can 
 **Can I request a new theme or a color change?**
 Yes. Use the [theme feedback form](https://github.com/520DLROW/theme-hours/issues/new/choose).
 
-## Privacy
+</details>
 
-Theme Hours reads your computer's clock and updates one setting, `workbench.colorTheme`. It makes no network requests and collects nothing.
+## Contribute
 
-## Development
+Bug reports, theme feedback and pull requests are welcome.
+
+| | |
+|---|---|
+| [Contributing](CONTRIBUTING.md) | How to report bugs, give theme feedback and send pull requests |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | How we treat each other |
+| [Security](SECURITY.md) | How to report a vulnerability privately |
+| [Accessibility](ACCESSIBILITY.md) | Contrast figures and known limitations. Main editor text is at least 9.8:1 in every theme. |
+| [Changelog](CHANGELOG.md) | What changed in each release |
+
+<details>
+<summary><b>Development</b></summary>
 
 You need [Node.js](https://nodejs.org/) 20 or newer only to build the package. The extension itself has no dependencies.
 
@@ -284,7 +277,7 @@ Project layout:
 
 ```text
 theme-hours/
-├── extension.js          the extension: schedule, status bar, commands
+├── extension.js          schedule, status bar, commands
 ├── package.json          manifest, settings, themes list
 ├── themes/               the 15 color theme files
 ├── images/               README and Marketplace images
@@ -294,17 +287,7 @@ theme-hours/
 └── .github/              workflows and issue templates
 ```
 
-## Contributing
-
-Bug reports, theme feedback and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-
-## Security
-
-Found a vulnerability? Please don't open a public issue. Follow the steps in [SECURITY.md](SECURITY.md).
-
-## Accessibility
-
-Theme Hours is built to be readable. The main editor text has a contrast ratio of at least 9.8:1 in every theme. Read the full statement, including known limitations, in [ACCESSIBILITY.md](ACCESSIBILITY.md).
+</details>
 
 ## Support
 
@@ -313,10 +296,6 @@ Theme Hours is built to be readable. The main editor text has a contrast ratio o
 - Reviews: [Marketplace page](https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours&ssr=false#review-details)
 
 If Theme Hours makes your editor nicer to look at, a star on GitHub or a review on the Marketplace helps other people find it.
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
