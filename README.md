@@ -64,13 +64,11 @@ Theme Hours is a pack of 15 handmade color themes for Visual Studio Code. Pick o
 - No dependencies, no network access, no data collection.
 
 ## Watch the ad
-
 <p align="center">
-  <img src="images/ad.svg" alt="Watch the Theme Hours ad. Coming soon on YouTube." width="100%">
+  <a href="https://www.youtube.com/watch?v=VIDEO_ID">
+    <img src="images/ad-live.svg" alt="Watch the Theme Hours ad on YouTube" width="100%">
+  </a>
 </p>
-
-The Theme Hours ad is coming to YouTube soon. The link will be added here as soon as it is published.
-
 ## Install
 
 <img src="images/install.svg" alt="A terminal typing the install command and confirming the extension was installed" width="100%">
