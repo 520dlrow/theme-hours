@@ -65,7 +65,7 @@ Theme Hours is a pack of 15 handmade color themes for Visual Studio Code. Pick o
 
 ## Watch the ad
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=VIDEO_ID">
+  <a href="https://youtube.com/shorts/FT-dj8SQ7UU?si=Qp1tLgWz8D9jlAGj">
     <img src="images/ad-live.svg" alt="Watch the Theme Hours ad on YouTube" width="100%">
   </a>
 </p>
