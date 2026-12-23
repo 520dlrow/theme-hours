@@ -1,0 +1,21 @@
+name: Publish to Open VSX
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      OVSX_PAT: ${{ secrets.OVSX_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Create namespace (fails harmlessly if it exists)
+        run: npx --yes ovsx create-namespace 520dlrow -p "$OVSX_PAT" || true
+      - name: Use the Marketplace readme
+        run: cp MARKETPLACE.md README.md
+      - name: Publish
+        run: npx --yes ovsx publish -p "$OVSX_PAT"
