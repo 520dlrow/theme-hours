@@ -105,7 +105,7 @@
         <li><div><strong>Open the Extensions view</strong><p>Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>X</kbd>, or <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>X</kbd> on a Mac.</p></div></li>
         <li><div><strong>Search for Theme Hours</strong><p>Look for the clock icon published by 520 &amp; 88.</p></div></li>
         <li><div><strong>Select Install</strong><p>The 15 themes appear in the color theme picker right away.</p></div></li>
-        <li><div><strong>Run Theme Hours: Apply Scheduled Theme Now</strong><p>Open the Command Palette with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd>. Or wait for the next time slot to start.</p></div></li>
+        <li><div><strong>Select Turn On when Theme Hours asks</strong><p>Or select Keep My Theme. You can turn switching on later from the clock in the status bar.</p></div></li>
       </ol>
       <div class="side">
         <a class="btn btn-primary" href="vscode:extension/520dlrow.theme-hours">Open in VS Code</a>
@@ -138,7 +138,7 @@
       </ol>
       <div class="side">
         <p class="cmd-label">Or from a terminal, in the folder with the file</p>
-        <div class="cmd"><code>code --install-extension theme-hours-1.0.1.vsix</code><button type="button" data-copy="code --install-extension theme-hours-1.0.1.vsix">Copy</button></div>
+        <div class="cmd"><code>code --install-extension theme-hours-1.0.2.vsix</code><button type="button" data-copy="code --install-extension theme-hours-1.0.2.vsix">Copy</button></div>
         <p class="note">Use this route in editors that don't read the Visual Studio Marketplace, such as VSCodium.</p>
       </div>
     </div>
@@ -182,7 +182,7 @@
       </details>
       <details>
         <summary>Does it use the internet or collect anything?</summary>
-        <p>No. It reads your computer's clock and updates one setting, <code>workbench.colorTheme</code>. It makes no network requests and sends nothing anywhere.</p>
+        <p>No. It reads your computer's clock and writes only <code>workbench.colorTheme</code> and <code>themeHours.enabled</code>. It makes no network requests and sends nothing anywhere.</p>
       </details>
       <details>
         <summary>Can I use my own hours and themes?</summary>

@@ -2,6 +2,7 @@ const vscode = require('vscode');
 
 const SECTION = 'themeHours';
 const SLOT_KEY = 'themeHours.lastSlot';
+const CHOICE_KEY = 'themeHours.choiceMade';
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const CHECK_INTERVAL_MS = 60 * 1000;
 
@@ -18,6 +19,7 @@ const FALLBACK_SCHEDULE = [
 
 let timer;
 let statusItem;
+let pending = false;
 
 function normalize(entries) {
   if (!Array.isArray(entries)) {
@@ -38,7 +40,7 @@ function getSchedule() {
 }
 
 function isEnabled() {
-  return vscode.workspace.getConfiguration(SECTION).get('enabled', true);
+  return !pending && vscode.workspace.getConfiguration(SECTION).get('enabled', true);
 }
 
 function minutesOf(date) {
@@ -97,21 +99,53 @@ async function evaluate(context, options) {
   }
 }
 
-async function toggle() {
-  const config = vscode.workspace.getConfiguration(SECTION);
-  await config.update('enabled', !config.get('enabled', true), vscode.ConfigurationTarget.Global);
+async function markChosen(context) {
+  pending = false;
+  await context.globalState.update(CHOICE_KEY, true);
 }
 
-function activate(context) {
+async function choose(context, enabled) {
+  await markChosen(context);
+  await vscode.workspace.getConfiguration(SECTION).update('enabled', enabled, vscode.ConfigurationTarget.Global);
+  await evaluate(context, { force: true, ignoreEnabled: false });
+}
+
+async function toggle(context) {
+  await choose(context, !isEnabled());
+}
+
+async function askBeforeFirstSwitch(context) {
+  const answer = await vscode.window.showInformationMessage(
+    'Theme Hours can change your color theme with the time of day. Turn it on?',
+    'Turn On',
+    'Keep My Theme'
+  );
+  if (answer || pending) {
+    await choose(context, answer === 'Turn On');
+  }
+}
+
+async function loadChoice(context) {
+  if (context.globalState.get(CHOICE_KEY) === undefined) {
+    await context.globalState.update(CHOICE_KEY, context.globalState.get(SLOT_KEY) !== undefined);
+  }
+  pending = !context.globalState.get(CHOICE_KEY);
+}
+
+async function activate(context) {
+  await loadChoice(context);
   statusItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   statusItem.command = 'themeHours.toggle';
   context.subscriptions.push(statusItem);
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('themeHours.toggle', toggle),
+    vscode.commands.registerCommand('themeHours.toggle', () => toggle(context)),
     vscode.commands.registerCommand('themeHours.applyNow', () => evaluate(context, { force: true, ignoreEnabled: true })),
     vscode.commands.registerCommand('themeHours.editSchedule', () => vscode.commands.executeCommand('workbench.action.openSettings', 'themeHours.schedule')),
-    vscode.workspace.onDidChangeConfiguration((event) => {
+    vscode.workspace.onDidChangeConfiguration(async (event) => {
+      if (pending && event.affectsConfiguration(SECTION + '.enabled')) {
+        await markChosen(context);
+      }
       if (event.affectsConfiguration(SECTION)) {
         evaluate(context, { force: true, ignoreEnabled: false });
       }
@@ -122,6 +156,9 @@ function activate(context) {
   context.subscriptions.push({ dispose: () => clearInterval(timer) });
 
   evaluate(context, { force: false, ignoreEnabled: false });
+  if (pending) {
+    askBeforeFirstSwitch(context);
+  }
 }
 
 function deactivate() {

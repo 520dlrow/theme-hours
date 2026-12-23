@@ -19,8 +19,8 @@ Website: https://520dlrow.github.io/theme-hours/
 ## Getting started
 
 1. Install the extension.
-2. Open the Command Palette with `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac).
-3. Run **Theme Hours: Apply Scheduled Theme Now**.
+2. When Theme Hours asks, select **Turn On** to start switching, or **Keep My Theme** to leave your theme as it is.
+3. You can turn switching on or off at any time from the clock in the status bar.
 
 To use a single theme, run **Preferences: Color Theme**, pick one, and turn automatic switching off from the clock in the status bar.
 

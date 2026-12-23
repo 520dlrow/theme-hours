@@ -77,10 +77,10 @@ Theme Hours is a pack of 15 handmade color themes for Visual Studio Code. Pick o
 |---|---|
 | **VS Code** | Open the Extensions view with `Ctrl+Shift+X` (`Cmd+Shift+X` on a Mac), search for **Theme Hours**, and select **Install**. |
 | **Command line** | `code --install-extension 520dlrow.theme-hours` |
-| **.vsix file** | Download `theme-hours-1.0.1.vsix` from the [latest release](https://github.com/520DLROW/theme-hours/releases/latest). In the Extensions view, select the three dots, choose **Install from VSIX**, and pick the file. Use this in editors that don't read the Visual Studio Marketplace, such as VSCodium. |
+| **.vsix file** | Download `theme-hours-1.0.2.vsix` from the [latest release](https://github.com/520DLROW/theme-hours/releases/latest). In the Extensions view, select the three dots, choose **Install from VSIX**, and pick the file. Use this in editors that don't read the Visual Studio Marketplace, such as VSCodium. |
 | **Uninstall** | `code --uninstall-extension 520dlrow.theme-hours` |
 
-**Then:** open the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on a Mac) and run **Theme Hours: Apply Scheduled Theme Now**. Or just wait for the next time slot.
+**Then:** Theme Hours asks before it changes anything. Select **Turn On** to start switching, or **Keep My Theme** to leave your theme as it is. You can turn switching on later from the clock in the status bar.
 
 To keep a single theme, run **Preferences: Color Theme**, pick one, and turn switching off from the clock in the status bar.
 
@@ -180,12 +180,13 @@ Example:
 
 ## How it works
 
-- When VS Code finishes starting, Theme Hours applies the theme for the current slot.
+- The first time, it asks before changing your theme.
+- Once switching is on, it applies the theme for the current slot when VS Code finishes starting.
 - It checks again every minute and changes the theme only when a new slot begins.
 - If you pick a theme by hand, it stays until the next slot starts.
 - Changing any Theme Hours setting applies the scheduled theme right away.
 - The status bar clock shows whether switching is on. Select it to turn switching on or off, or hover to see the scheduled theme.
-- The only setting it writes is `workbench.colorTheme`, in your user settings.
+- The only settings it writes are `workbench.colorTheme` and `themeHours.enabled`, in your user settings.
 - It reads your computer's clock, makes no network requests and collects nothing.
 
 ## Help
@@ -217,7 +218,7 @@ Only when a new time slot begins. Choose a theme by hand and it stays until the 
 Select the clock in the status bar, or set `themeHours.enabled` to `false`. To keep one theme, run **Preferences: Color Theme** and pick it.
 
 **Does it use the internet or collect anything?**
-No. It reads your computer's clock and updates one setting, `workbench.colorTheme`.
+No. It reads your computer's clock and writes only `workbench.colorTheme` and `themeHours.enabled`.
 
 **Can I use my own hours and themes?**
 You can use your own hours and as many slots as you like. Each slot uses one of the 15 themes.

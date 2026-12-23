@@ -8,6 +8,10 @@
 - Added bug report, theme feedback and feature request forms, and a pull request template.
 - Added a script and a workflow to reset the repository history.
 
+## 1.0.2
+
+- Theme Hours now asks before it changes your theme for the first time.
+
 ## 1.0.1
 
 - New website with a live theme preview and an install guide.
