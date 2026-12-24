@@ -5,13 +5,15 @@
 <p align="center">
   <a href="https://520dlrow.github.io/theme-hours/"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><b>Marketplace</b></a> &nbsp;·&nbsp;
+  <a href="https://open-vsx.org/extension/520dlrow/theme-hours"><b>Open VSX</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/520DLROW/theme-hours/releases/latest"><b>Download .vsix</b></a> &nbsp;·&nbsp;
   <a href="#watch-the-ad"><b>Watch the ad</b></a>
 </p>
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><img src="https://img.shields.io/visual-studio-marketplace/v/520dlrow.theme-hours?style=flat-square&label=Marketplace&color=1f3a8a&logo=visualstudiocode&logoColor=white" alt="Marketplace version"></a>
-    <a href="https://open-vsx.org/extension/520dlrow/theme-hours"><img src="https://img.shields.io/open-vsx/v/520dlrow/theme-hours?style=flat-square&label=Open%20VSX&color=1f3a8a" alt="Open VSX"></a>
+  <a href="https://open-vsx.org/extension/520dlrow/theme-hours"><img src="https://img.shields.io/open-vsx/v/520dlrow/theme-hours?style=flat-square&label=Open%20VSX&color=1f3a8a" alt="Open VSX version"></a>
+  <a href="https://open-vsx.org/extension/520dlrow/theme-hours"><img src="https://img.shields.io/open-vsx/dt/520dlrow/theme-hours?style=flat-square&label=Open%20VSX%20downloads&color=0e6e7e" alt="Open VSX downloads"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><img src="https://img.shields.io/visual-studio-marketplace/i/520dlrow.theme-hours?style=flat-square&label=Installs&color=0e6e7e" alt="Marketplace installs"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><img src="https://img.shields.io/visual-studio-marketplace/d/520dlrow.theme-hours?style=flat-square&label=Downloads&color=0e6e7e" alt="Marketplace downloads"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours&ssr=false#review-details"><img src="https://img.shields.io/visual-studio-marketplace/r/520dlrow.theme-hours?style=flat-square&label=Rating&color=b45309" alt="Marketplace rating"></a>
@@ -20,6 +22,7 @@
 
 <p align="center">
   <a href="https://github.com/520DLROW/theme-hours/releases/latest"><img src="https://img.shields.io/github/v/release/520DLROW/theme-hours?style=flat-square&label=Release&color=1f3a8a&logo=github" alt="Latest release"></a>
+  <a href="https://github.com/520DLROW/theme-hours/releases"><img src="https://img.shields.io/github/downloads/520DLROW/theme-hours/total?style=flat-square&label=VSIX%20downloads&color=0e6e7e" alt="VSIX downloads from GitHub"></a>
   <a href="https://github.com/520DLROW/theme-hours/actions/workflows/build-vsix.yml"><img src="https://img.shields.io/github/actions/workflow/status/520DLROW/theme-hours/build-vsix.yml?style=flat-square&label=Build&logo=githubactions&logoColor=white" alt="Build status"></a>
   <a href="https://github.com/520DLROW/theme-hours/stargazers"><img src="https://img.shields.io/github/stars/520DLROW/theme-hours?style=flat-square&color=e8b85a" alt="GitHub stars"></a>
   <a href="https://github.com/520DLROW/theme-hours/forks"><img src="https://img.shields.io/github/forks/520DLROW/theme-hours?style=flat-square&color=7a5c33" alt="GitHub forks"></a>
@@ -225,7 +228,7 @@ No. It reads your computer's clock and writes only `workbench.colorTheme` and `t
 You can use your own hours and as many slots as you like. Each slot uses one of the 15 themes.
 
 **Which editors does it work in?**
-VS Code 1.80 or newer. Editors that don't use the Visual Studio Marketplace can install the `.vsix` file from the latest release.
+VS Code 1.80 or newer. VSCodium and other editors that use Open VSX can install it from [Open VSX](https://open-vsx.org/extension/520dlrow/theme-hours). Elsewhere, use the `.vsix` file from the latest release.
 
 **Can I request a new theme or a color change?**
 Yes. Use the [theme feedback form](https://github.com/520DLROW/theme-hours/issues/new/choose).
