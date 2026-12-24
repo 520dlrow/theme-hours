@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><img src="https://img.shields.io/visual-studio-marketplace/v/520dlrow.theme-hours?style=flat-square&label=Marketplace&color=1f3a8a&logo=visualstudiocode&logoColor=white" alt="Marketplace version"></a>
+    <a href="https://open-vsx.org/extension/520dlrow/theme-hours"><img src="https://img.shields.io/open-vsx/v/520dlrow/theme-hours?style=flat-square&label=Open%20VSX&color=1f3a8a" alt="Open VSX"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><img src="https://img.shields.io/visual-studio-marketplace/i/520dlrow.theme-hours?style=flat-square&label=Installs&color=0e6e7e" alt="Marketplace installs"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours"><img src="https://img.shields.io/visual-studio-marketplace/d/520dlrow.theme-hours?style=flat-square&label=Downloads&color=0e6e7e" alt="Marketplace downloads"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=520dlrow.theme-hours&ssr=false#review-details"><img src="https://img.shields.io/visual-studio-marketplace/r/520dlrow.theme-hours?style=flat-square&label=Rating&color=b45309" alt="Marketplace rating"></a>
