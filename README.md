@@ -303,3 +303,4 @@ If Theme Hours makes your editor nicer to look at, a star on GitHub or a review 
 ## License
 
 MIT. Copyright (c) 2026 520 & 88. See [LICENSE](LICENSE).
+
